@@ -2,9 +2,11 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import os
 from dataclasses import dataclass
 from html import escape as html_escape
 from typing import Final
+from dotenv import load_dotenv
 
 from aiogram import Bot, Dispatcher, F, Router
 from aiogram.client.default import DefaultBotProperties
@@ -22,11 +24,26 @@ from aiogram.types import (
     Message,
 )
 
+
 # ---------------------------------------------------------------------------
 # Конфігурація
 # ---------------------------------------------------------------------------
 
-BOT_TOKEN: Final[str] = "8427795578:AAHvJIvRn4h7pX695motJoKj7XTCBfl2rGc"
+load_dotenv()
+
+
+def get_bot_token() -> str:
+    token: str | None = os.environ.get("BOT_TOKEN")
+    if not token:
+        raise RuntimeError(
+            "Змінна середовища BOT_TOKEN не встановлена. "
+            "Локально: створи файл .env з рядком BOT_TOKEN=твій_токен. "
+            "На хостингу: додай BOT_TOKEN у Variables/Environment у налаштуваннях сервісу."
+        )
+    return token
+
+
+BOT_TOKEN: Final[str] = get_bot_token()
 
 NOTE_MAX_LENGTH: Final[int] = 300
 
